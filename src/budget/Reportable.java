@@ -1,4 +1,6 @@
 package budget;
 
 public interface Reportable {
-	double 
+	double getTotal();
+	String report(String indent);
+}
