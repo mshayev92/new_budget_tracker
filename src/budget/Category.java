@@ -26,7 +26,7 @@ public class Category implements Reportable {
 
 	@Override
 	public double getTotal() {
-
+		
 	}
 
 	public boolean isOverLimit() {
@@ -46,7 +46,11 @@ public class Category implements Reportable {
 	}
 
 	public Category findChild(String childName) {
-
+		for (Category subcategory : subcategories) {
+			if (subcategory.getName.equalsIgnoreCase(childName)) {
+				return subcategory;
+		}
+		return null;
 	}
 
 	public String getName() {
