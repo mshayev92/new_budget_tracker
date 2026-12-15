@@ -22,7 +22,7 @@ public class BudgetTracker {
 		return accounts;
 	}
 
-	public ArrayList<Transactions> getTransactions() {
+	public ArrayList<Transaction> getTransactions() {
 		return transactions;
 	}
 
@@ -32,7 +32,7 @@ public class BudgetTracker {
 
 	public Account findAccount(String name) {
 		for (Account a : accounts) {
-			if (a.getName.equalsIgnoreCase(name)) {
+			if (a.getName().equalsIgnoreCase(name)) {
 				return a;
 			}
 		}
