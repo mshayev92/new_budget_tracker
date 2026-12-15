@@ -53,10 +53,10 @@
 
 package budget;
 
-import java.io.FileNotFoundationException;
+import java.io.FileNotFoundException;
 
 public class Main {
-	public static void main(String[] args) {
+	public static void main(String[] args) throws FileNotFoundException {
 		BudgetTracker tracker = new BudgetTracker();
 		tracker.addAccount(new CheckingAccount("Checking", 500, 100));
 
