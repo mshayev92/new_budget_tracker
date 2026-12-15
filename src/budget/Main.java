@@ -1,5 +1,3 @@
-package budget;
-
 /*
 
 ---------- How it fits together ----------
@@ -53,8 +51,22 @@ package budget;
 
 */
 
+package budget;
+
+import java.io.FileNotFoundationException;
+
 public class Main {
 	public static void main(String[] args) {
-		System.out.println("Budget Tracker");
+		BudgetTracker tracker = new BudgetTracker();
+		tracker.addAccount(new CheckingAccount("Checking", 500, 100));
+
+		Category groceries = tracker.getOrCreateCategory("Food/Groceries");
+		groceries.setLimit(150);
+		
+		tracker.record(new Expense("Weekly shop", 42.50, "2026-12-01", groceries, "Checking"));
+		tracker.record(new Expense("Lunch", 12.00, "2026-12-02", groceries, "Checking"));
+
+		System.out.print(tracker.summary());
+		tracker.save("budget.txt");
 	}
 }
