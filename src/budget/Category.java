@@ -42,7 +42,17 @@ public class Category implements Reportable {
 	}
 
 	public String getPath() {
+		if (parent == null) {
+			return "";
+		}
 
+		String parentPath = parent.getPath();
+
+		if (parentPath.equals("")) {
+			return name;
+		}
+
+		return parentPath + "/" + name;
 	}
 
 	public Category findChild(String childName) {
