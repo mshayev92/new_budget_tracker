@@ -7,6 +7,7 @@ public class Transaction {
 	private Category category;
 	private String accountName;
 
+	// Transsaction constuctor, throws exception if amount invalid
 	public Transaction(String description, double amount, String date,
 				       Category category, String accountName) {
 		if (amount <= 0) {
@@ -19,34 +20,42 @@ public class Transaction {
 		this.accountName = accountName;
 	}
 
+	// Signed amount getter
 	public double getSignedAmount() {
 		return amount;
 	}
 
+	// Type getter
 	public String getType() {
 		return "TRANSACTION";
 	}
 
+	// Description getter
 	public String getDescription() {
 		return description;
 	}
 
+	// Amount getter
 	public double getAmount() {
 		return amount;
 	}
 
+	// Date getter
 	public String getDate() {
 		return date;
 	}
 
+	// Category getter
 	public Category getCategory() {
 		return category;
 	}
 
+	// Account name getter
 	public String getAccountName() {
 		return accountName;
 	}
 
+	// toString
 	@Override
 	public Stirng toString() {
 		return data + " " + getType() + " " + description + " $" + amount;
