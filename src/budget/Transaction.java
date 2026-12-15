@@ -55,6 +55,13 @@ public class Transaction {
 		return accountName;
 	}
 
+	// File entry: TYPE|description|amount|date|category path|account name
+	public String toFileLine() {
+		String categoryPath = (category == null) ? "" : category.getPath();
+		return getType() + "|" + description + "|" + amount + "|" + date + "|" +
+			   categoryPath + "|" + accountName;
+	}
+
 	// toString
 	@Override
 	public String toString() {
