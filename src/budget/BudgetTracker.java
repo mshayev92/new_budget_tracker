@@ -1,7 +1,10 @@
 package budget;
 
+import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class BudgetTracker {
 	private Category root;
@@ -107,59 +110,61 @@ public class BudgetTracker {
 	}
 
 	public boolean load(String fileName) throws FileNotFoundException {
-	    File file = new File(fileName);
-	    if (!file.exists()) {
-	        return false;
-	    }
+		File file = new File(fileName);
+		if (!file.exists()) {
+			return false;
+		}
 	
-	    accounts.clear();
-	    transactions.clear();
-	    root = new Category("All", null);
+		accounts.clear();
+		transactions.clear();
+		root = new Category("All", null);
 	
-	    Scanner in = new Scanner(file);
-	    while (in.hasNextLine()) {
-	        String line = in.nextLine().trim();
-	        if (line.isEmpty()) {
-	            continue;
-	        }
+		Scanner in = new Scanner(file);
+		while (in.hasNextLine()) {
+			String line = in.nextLine().trim();
+			if (line.isEmpty()) {
+				continue;
+			}
 	
-	        String[] parts = line.split("\\|");
-	        String tag = parts[0];
+			String[] parts = line.split("\\|");
+			String tag = parts[0];
 	
-	        if (tag.equals("ACCOUNT")) {
-	            String type = parts[1];
-	            String name = parts[2];
-	            double balance = Double.parseDouble(parts[3]);
-	            if (type.equals("CHECKING")) {
-	                accounts.add(new Checking(name, balance));
-	            } else if (type.equals("SAVINGS")) {
-	                accounts.add(new Savings(name, balance));
-	            } else {
-	                accounts.add(new Account(name, balance));
-	            }
-	        } else if (tag.equals("CATEGORY")) {
-	            Category cat = getOrCreateCategory(parts[1]);
-	            cat.setLimit(Double.parseDouble(parts[2]));
-	        } else if (tag.equals("EXPENSE")) {
-	            double amount = Double.parseDouble(parts[2]);
-	            Category cat = parts[4].isEmpty() ? null : getOrCreateCategory(parts[4]);
-	            Transaction t = new Expense(parts[1], amount, parts[3], cat, parts[5]);
-	            transactions.add(t);
-	            if (cat != null) {
-	                cat.addTransaction(t);
-	            }
-	        } else if (tag.equals("INCOME")) {
-	            double amount = Double.parseDouble(parts[2]);
-	            Category cat = parts[4].isEmpty() ? null : getOrCreateCategory(parts[4]);
-	            Transaction t = new Income(parts[1], amount, parts[3], cat, parts[5]);
-	            transactions.add(t);
-	            if (cat != null) {
-	                cat.addTransaction(t);
-	            }
-	        }
-	    }
+			if (tag.equals("ACCOUNT")) {
+				String type = parts[1];
+				String name = parts[2];
+				double balance = Double.parseDouble(parts[3]);
+				if (type.equals("CHECKING")) {
+					double overdraftLimit = Double.parseDouble(parts[4]);
+					accounts.add(new CheckingAccount(name, balance, overdraftLimit));
+				} else if (type.equals("SAVINGS")) {
+					double interestRate = Double.parseDouble(parts[4]);
+					accounts.add(new SavingsAccount(name, balance, interestRate));
+				} else {
+					accounts.add(new Account(name, balance));
+				}
+			} else if (tag.equals("CATEGORY")) {
+				Category cat = getOrCreateCategory(parts[1]);
+				cat.setLimit(Double.parseDouble(parts[2]));
+			} else if (tag.equals("EXPENSE")) {
+				double amount = Double.parseDouble(parts[2]);
+				Category cat = parts[4].isEmpty() ? null : getOrCreateCategory(parts[4]);
+				Transaction t = new Expense(parts[1], amount, parts[3], cat, parts[5]);
+				transactions.add(t);
+				if (cat != null) {
+					cat.addTransaction(t);
+				}
+			} else if (tag.equals("INCOME")) {
+				double amount = Double.parseDouble(parts[2]);
+				Category cat = parts[4].isEmpty() ? null : getOrCreateCategory(parts[4]);
+				Transaction t = new Income(parts[1], amount, parts[3], cat, parts[5]);
+				transactions.add(t);
+				if (cat != null) {
+					cat.addTransaction(t);
+				}
+			}
+		}
 	
-	    in.close();
-	    return true;
+		in.close();
+		return true;
 	}
 }
