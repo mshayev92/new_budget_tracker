@@ -19,3 +19,4 @@ public class Expense extends Transaction {
 	public double getSignedAmount() {
 		return -1 * getAmount();
 	}
+}
