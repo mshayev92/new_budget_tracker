@@ -7,7 +7,7 @@ public class Transaction {
 	private Category category;
 	private String accountName;
 
-	// Transsaction constuctor, throws exception if amount invalid
+	// Transaction constructor, throws exception if amount invalid
 	public Transaction(String description, double amount, String date,
 				       Category category, String accountName) {
 		if (amount <= 0) {
