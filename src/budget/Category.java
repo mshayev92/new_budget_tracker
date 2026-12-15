@@ -31,15 +31,15 @@ public class Category implements Reportable {
 		for (Transaction t : transactions) {
 			total += t.getAmount();
 		}
-		for (Category sub : categories) {
+		for (Category sub : subcategories) {
 			total += sub.getTotal();
 		}
 
-		return double;
+		return total;
 	}
 
 	public boolean isOverLimit() {
-		if (limit > 0 && getTotal > limit) {
+		if (limit > 0 && getTotal() > limit) {
 			return true;
 		}
 		return false;
@@ -50,18 +50,20 @@ public class Category implements Reportable {
 		String report = indent + name + ": $" + getTotal();
 			
 		if (limit > 0) {
-			result += " (limit $" + limit
-			if (isOverLimit) {
-				result += ", " + isOverLimit();
+			report += " (limit $" + limit;
+			if (isOverLimit()) {
+				report += ", OVER LIMIT";
 			}
-			result += ")";
+			report += ")";
 		}
 
-		result += "\n";
+		report += "\n";
 
 		for (Category sub : subcategories) {
-			result += sub.report(indent + "  ");
+			report += sub.report(indent + "  ");
 		}
+
+		return report;
 	}
 
 	public String getPath() {
@@ -80,8 +82,9 @@ public class Category implements Reportable {
 
 	public Category findChild(String childName) {
 		for (Category sub : subcategories) {
-			if (sub.getName.equalsIgnoreCase(childName)) {
+			if (sub.getName().equalsIgnoreCase(childName)) {
 				return sub;
+			}
 		}
 		return null;
 	}
