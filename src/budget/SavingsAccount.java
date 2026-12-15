@@ -25,5 +25,5 @@ public class SavingsAccount extends Account {
 	@Override
 	public String toFileLine() {
 		return super.toFileLine() + "|" + interestRate;
-
+	}
 }
