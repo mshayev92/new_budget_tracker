@@ -38,7 +38,21 @@ public class Category implements Reportable {
 
 	@Override
 	public String report(String indent) {
+		String report = indent + name + ": $" + getTotal();
+			
+		if (limit > 0) {
+			result += " (limit $" + limit
+			if (isOverLimit) {
+				result += ", " + isOverLimit();
+			}
+			result += ")";
+		}
 
+		result += "\n";
+
+		for (Category sub : subcategories) {
+			result += sub.report(indent + "  ");
+		}
 	}
 
 	public String getPath() {
@@ -56,9 +70,9 @@ public class Category implements Reportable {
 	}
 
 	public Category findChild(String childName) {
-		for (Category subcategory : subcategories) {
-			if (subcategory.getName.equalsIgnoreCase(childName)) {
-				return subcategory;
+		for (Category sub : subcategories) {
+			if (sub.getName.equalsIgnoreCase(childName)) {
+				return sub;
 		}
 		return null;
 	}
