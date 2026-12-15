@@ -57,7 +57,7 @@ public class Transaction {
 
 	// toString
 	@Override
-	public Stirng toString() {
+	public String toString() {
 		return data + " " + getType() + " " + description + " $" + amount;
 	}
 }
