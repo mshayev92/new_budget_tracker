@@ -9,6 +9,9 @@ public class Transaction {
 
 	public Transaction(String description, double amount, String date,
 				       Category category, String accountName) {
+		if (amount <= 0) {
+			throw new IllegalArgumentException("Amount must be positive");
+		}
 		this.description = description;
 		this.amount = amount;
 		this.date = date;
@@ -33,7 +36,7 @@ public class Transaction {
 	}
 
 	public String getDate() {
-		return dte;
+		return date;
 	}
 
 	public Category getCategory() {
