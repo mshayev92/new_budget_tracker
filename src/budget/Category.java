@@ -20,13 +20,22 @@ public class Category implements Reportable {
 		}
 	}
 
-	public void addTransaction(Transaction transaction) {
-		transactions.add(transaction);
+	public void addTransaction(Transaction t) {
+		transactions.add(t);
 	}
 
 	@Override
 	public double getTotal() {
+		double total = 0;
 		
+		for (Transaction t : transactions) {
+			total += t.getAmount();
+		}
+		for (Category sub : categories) {
+			total += sub.getTotal();
+		}
+
+		return double;
 	}
 
 	public boolean isOverLimit() {
