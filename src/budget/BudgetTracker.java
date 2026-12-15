@@ -90,6 +90,7 @@ public class BudgetTracker {
 	private void saveCategories(Category current, PrintWriter out) {
 	    for (Category sub : current.getSubcategories()) {
 	        out.println("CATEGORY|" + sub.getPath() + "|" + sub.getLimit());
+			saveCategories(sub, out);
 		}
 	}
 	
