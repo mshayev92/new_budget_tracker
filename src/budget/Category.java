@@ -29,7 +29,9 @@ public class Category implements Reportable {
 		double total = 0;
 		
 		for (Transaction t : transactions) {
-			total += t.getAmount();
+			if (t instanceof Expense) {
+				total += t.getAmount();
+			}
 		}
 		for (Category sub : subcategories) {
 			total += sub.getTotal();
