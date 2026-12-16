@@ -2,3 +2,4 @@ bin/
 budget.txt
 .DS_Store
 test_*.txt
+*.jar

@@ -17,6 +17,22 @@ Budget Tracker is a Java program for keeping track of personal money. You can ad
 
 Open the project in Eclipse with File > Open Projects from File System and select the new_budget_tracker folder. To run the program, right-click `Main.java` and choose Run As > Java Application. To run the tests, right-click the `test/budget` folder and choose Run As > JUnit Test. Eclipse compiles the code automatically, so there is no separate compile step. The program saves its data to `budget.txt` in the project folder, and the tests create two `test_*.txt` files there.
 
+To compile and run from a terminal instead (JDK 17 or newer), from the project folder:
+
+```
+javac -d bin src/budget/*.java
+java -cp bin budget.Main
+```
+
+To run the tests from a terminal, download `junit-4.13.2.jar` and `hamcrest-core-1.3.jar` into the project folder, then:
+
+```
+javac -d bin -cp junit-4.13.2.jar src/budget/*.java test/budget/*.java
+java -cp bin:junit-4.13.2.jar:hamcrest-core-1.3.jar org.junit.runner.JUnitCore budget.PublicTests budget.ReleaseTests
+```
+
+On Windows, use `;` instead of `:` in the `-cp` list.
+
 ## Classes and Roles
 
 | Class | Role |
