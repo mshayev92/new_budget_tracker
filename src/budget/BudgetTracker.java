@@ -48,7 +48,7 @@ public class BudgetTracker {
 		return null;
 	}
 
-	// Navigates path from route, creates any missing subcategories
+	// Navigates path from root, creates any missing subcategories
 	public Category getOrCreateCategory(String path) {
 		if (path.isEmpty()) {
         	return root;
@@ -68,7 +68,7 @@ public class BudgetTracker {
 	    return current;
 	}
 
-	// Processes transaaction by updating account balance and logging it
+	// Processes transaction by updating account balance and logging it
 	public boolean record(Transaction t) {
 		Account acc = findAccount(t.getAccountName());
 		if (acc == null) {
@@ -91,7 +91,7 @@ public class BudgetTracker {
 		return true;
 	}
 
-	// Generates formatted spending report from route
+	// Generates formatted spending report from root
 	public String summary() {
 		return root.report("");
 	}

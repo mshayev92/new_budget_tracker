@@ -15,7 +15,7 @@ public class Account {
 		balance += amount;
 	}
 
-	// Withdraw amount if greater than balance
+	// Withdraw amount unless it is greater than the balance
 	public boolean withdraw(double amount) {
 		if (amount > balance) {
 			return false;
