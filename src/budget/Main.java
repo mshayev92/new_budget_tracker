@@ -18,7 +18,7 @@
    addAccount(Account a)             adds an account
    findAccount(String name)          returns the Account or null
    
-   getAccounts()                     ArrayList<Accounts>
+   getAccounts()                     ArrayList<Account>
    getOrCreateCategory(String path)  path like "Food/Groceries"; creates missing levels
 
    record(Transaction t)             returns boolean; false if account missing or expense exceeds balance
@@ -59,14 +59,37 @@ public class Main {
 	public static void main(String[] args) throws FileNotFoundException {
 		BudgetTracker tracker = new BudgetTracker();
 		tracker.addAccount(new CheckingAccount("Checking", 500, 100));
+		SavingsAccount savings = new SavingsAccount("Savings", 1000, 0.02);
+		tracker.addAccount(savings);
 
 		Category groceries = tracker.getOrCreateCategory("Food/Groceries");
 		groceries.setLimit(150);
-		
+		Category fun = tracker.getOrCreateCategory("Fun");
+		fun.setLimit(30);
+		Category pay = tracker.getOrCreateCategory("Pay");
+
+		tracker.record(new Income("Paycheck", 300.00, "2026-12-01", pay, "Checking"));
 		tracker.record(new Expense("Weekly shop", 42.50, "2026-12-01", groceries, "Checking"));
 		tracker.record(new Expense("Lunch", 12.00, "2026-12-02", groceries, "Checking"));
+		tracker.record(new Expense("Concert", 45.00, "2026-12-03", fun, "Checking"));
+		savings.addInterest();
 
+		System.out.println("Spending by category:");
 		System.out.print(tracker.summary());
 		tracker.save("budget.txt");
+
+		// Load the saved file into a new tracker to show the data round-trips
+		BudgetTracker loaded = new BudgetTracker();
+		if (loaded.load("budget.txt")) {
+			System.out.println("\nLoaded from budget.txt: " + loaded);
+			for (Account a : loaded.getAccounts()) {
+				System.out.println("  " + a);
+			}
+			for (Transaction t : loaded.getTransactions()) {
+				System.out.println("  " + t);
+			}
+		} else {
+			System.out.println("Could not load budget.txt");
+		}
 	}
 }
