@@ -11,28 +11,34 @@ public class BudgetTracker {
 	private ArrayList<Account> accounts;
 	private ArrayList<Transaction> transactions;
 
+	// Initializes new BudgetTracker
 	public BudgetTracker() {
 		root = new Category("All", null);
 		accounts = new ArrayList<>();
 		transactions = new ArrayList<>();
 	}
 
+	// Returns the root category
 	public Category getRoot() {
 		return root;
 	}
 
+	// Returns list of all tracked accounts
 	public ArrayList<Account> getAccounts() {
 		return accounts;
 	}
 
+	// Returns list of all recorded transactions
 	public ArrayList<Transaction> getTransactions() {
 		return transactions;
 	}
 
+	// Adds a new account to the tracker
 	public void addAccount(Account a) {
 		accounts.add(a);
 	}
 
+	// Searches for account, null if not found
 	public Account findAccount(String name) {
 		for (Account a : accounts) {
 			if (a.getName().equalsIgnoreCase(name)) {
@@ -42,6 +48,7 @@ public class BudgetTracker {
 		return null;
 	}
 
+	// Navigates path from route, creates any missing subcategories
 	public Category getOrCreateCategory(String path) {
 		if (path.isEmpty()) {
         	return root;
@@ -61,6 +68,7 @@ public class BudgetTracker {
 	    return current;
 	}
 
+	// Processes transaaction by updating account balance and logging it
 	public boolean record(Transaction t) {
 		Account acc = findAccount(t.getAccountName());
 		if (acc == null) {
@@ -83,17 +91,27 @@ public class BudgetTracker {
 		return true;
 	}
 
+	// Generates formatted spending report from route
 	public String summary() {
 		return root.report("");
 	}
 
+	// Returns overview of accounts, transactions, and spending
+	@Override
+	public String toString() {
+		return "BudgetTracker: " + accounts.size() + " accounts, "
+				+ transactions.size() + " transactions, total spending $" + root.getTotal();
+	}
+
+	// Recursively writes subcategories and their budget limits to output
 	private void saveCategories(Category current, PrintWriter out) {
 	    for (Category sub : current.getSubcategories()) {
 	        out.println("CATEGORY|" + sub.getPath() + "|" + sub.getLimit());
 			saveCategories(sub, out);
 		}
 	}
-	
+
+	// Saves all accounts, categories, and transactions to file
 	public void save(String fileName) throws FileNotFoundException {
 		PrintWriter out = new PrintWriter(fileName);
 		
@@ -110,6 +128,7 @@ public class BudgetTracker {
 	    out.close();
 	}
 
+	// Clears current data and loads accounts, categories, and transactions from file
 	public boolean load(String fileName) throws FileNotFoundException {
 		File file = new File(fileName);
 		if (!file.exists()) {
